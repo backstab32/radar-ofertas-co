@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://http2.mlstatic.com; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Radar Ofertas CO — Acceso Directo</title>
+  <meta name="description" content="Los 5 hallazgos verificados con mayor descuento en Colombia. Toca un producto y ve directo a la oferta oficial." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <img class="brand-avatar" src="./brand-avatar.jpg" alt="Radar Ofertas CO" width="38" height="38" />
+        <div>
+          <strong id="brand-name" class="brand-name">Radar Ofertas CO</strong>
+          <span id="brand-tagline" class="brand-tagline">Selección verificada en Colombia. Un toque directo al producto.</span>
+        </div>
+      </a>
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          inputmode="search"
+          placeholder="Buscar #01, #02..."
+          aria-label="Buscar producto por código o nombre"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <div id="shortener-warning" class="warning-banner" hidden role="alert"></div>
+
+    <div id="focus-bar" class="focus-bar" hidden>
+      <span id="focus-label" class="focus-label">Mostrando el producto del video</span>
+      <button id="show-all-btn" class="link-btn" type="button">Ver los otros 4 hallazgos</button>
+    </div>
+
+    <section id="product-list" class="list" aria-live="polite"></section>
+
+    <section id="channels-section" class="channels" hidden aria-label="Canales de ofertas">
+      <div class="channels-head">
+        <span class="channels-title">¿Quieres recibir bajadas reales antes de que se agoten?</span>
+      </div>
+      <div class="channel-row">
+        <a id="whatsapp-btn" class="ch-btn ch-wa" href="#" target="_blank" rel="noopener noreferrer sponsored nofollow" hidden>
+          WhatsApp Ofertas
+        </a>
+        <a id="telegram-btn" class="ch-btn ch-tg" href="#" target="_blank" rel="noopener noreferrer sponsored nofollow" hidden>
+          Telegram Ofertas
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <strong>Transparencia:</strong> enlaces de afiliado directos y sin acortadores; el precio para ti no cambia.
+        Precios sujetos a variación del vendedor. Sitio independiente no administrado por Mercado Libre.
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+DEPLOY-GRATIS.md
+.env*
+*.key
+*.pem
+*.pdf
+*rut*
+*cedula*
+*privado*
