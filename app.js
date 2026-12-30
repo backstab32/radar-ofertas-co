@@ -11,9 +11,20 @@
     "goo.gl"
   ];
 
+  const CATEGORY_ORDER = [
+    "Todos",
+    "Hogar",
+    "Belleza",
+    "Fitness",
+    "Vehículos",
+    "Herramientas",
+    "Oficina"
+  ];
+
   const state = {
     config: null,
     products: [],
+    activeCategory: "Todos",
     query: "",
     focusCode: null
   };
@@ -28,6 +39,7 @@
     focusBar: document.getElementById("focus-bar"),
     focusLabel: document.getElementById("focus-label"),
     showAllBtn: document.getElementById("show-all-btn"),
+    categoryBar: document.getElementById("category-bar"),
     searchInput: document.getElementById("search-input"),
     list: document.getElementById("product-list"),
     toast: document.getElementById("toast")
@@ -125,19 +137,44 @@
     }
   }
 
+  function renderCategoryBar() {
+    if (!els.categoryBar) return;
+    const present = new Set(state.products.map((p) => p.filterGroup || p.category).filter(Boolean));
+    const cats = CATEGORY_ORDER.filter((c) => c === "Todos" || present.has(c));
+    els.categoryBar.hidden = Boolean(state.focusCode);
+    els.categoryBar.innerHTML = cats
+      .map((cat) => {
+        const active = cat === state.activeCategory ? " active" : "";
+        return `<button type="button" class="pill${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+      })
+      .join("");
+
+    els.categoryBar.querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeCategory = btn.dataset.cat;
+        state.focusCode = null;
+        render();
+      });
+    });
+  }
+
   function getFiltered() {
     if (state.focusCode) {
       return state.products.filter((p) => p.code === state.focusCode);
     }
     const q = state.query.trim().toLowerCase().replace(/^#/, "");
-    if (!q) return state.products;
-
     return state.products.filter((p) => {
+      const grp = p.filterGroup || p.category || "";
+      if (state.activeCategory !== "Todos" && grp !== state.activeCategory) {
+        return false;
+      }
+      if (!q) return true;
       const hay = [
         p.code,
         p.shortName,
         p.title,
         p.category,
+        grp,
         p.sellerBadge,
         p.mlProductId
       ]
@@ -206,6 +243,7 @@
   }
 
   function render() {
+    renderCategoryBar();
     const items = getFiltered();
     const isFocus = Boolean(state.focusCode && items.length === 1);
 
@@ -217,7 +255,7 @@
     if (items.length === 0) {
       els.list.innerHTML = `
         <div class="empty-state">
-          No encontramos "<strong>${escapeHtml(state.query)}</strong>". Prueba con <code>01</code>, <code>02</code>, <code>03</code>, <code>04</code> o <code>05</code>.
+          No encontramos "<strong>${escapeHtml(state.query)}</strong>". Prueba con códigos <code>01</code>–<code>15</code> o cambia la categoría.
         </div>
       `;
       return;
@@ -258,6 +296,7 @@
     if (els.showAllBtn) {
       els.showAllBtn.addEventListener("click", () => {
         state.focusCode = null;
+        state.activeCategory = "Todos";
         state.query = "";
         if (els.searchInput) els.searchInput.value = "";
         render();
@@ -281,8 +320,9 @@
 
       if (pParam) {
         const norm = pParam.padStart(2, "0");
-        const exists = state.products.some((p) => p.code === norm || p.code === pParam);
-        if (exists) state.focusCode = norm;
+        if (state.products.some((p) => p.code === norm || p.code === pParam)) {
+          state.focusCode = norm;
+        }
       } else if (qParam) {
         const norm = qParam.replace(/^#/, "").padStart(2, "0");
         if (state.products.some((p) => p.code === norm)) {

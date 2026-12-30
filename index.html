@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://http2.mlstatic.com; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="no-referrer" />
   <title>Radar Ofertas CO — Acceso Directo</title>
-  <meta name="description" content="Los 5 hallazgos verificados con mayor descuento en Colombia. Toca un producto y ve directo a la oferta oficial." />
+  <meta name="description" content="15 hallazgos verificados y renovaciones útiles en Colombia. Filtra por categoría o código y ve directo al producto." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -25,7 +25,7 @@
           class="search-input"
           type="search"
           inputmode="search"
-          placeholder="Buscar #01, #02..."
+          placeholder="Buscar #01 a #15..."
           aria-label="Buscar producto por código o nombre"
           autocomplete="off"
         />
@@ -38,14 +38,16 @@
 
     <div id="focus-bar" class="focus-bar" hidden>
       <span id="focus-label" class="focus-label">Mostrando el producto del video</span>
-      <button id="show-all-btn" class="link-btn" type="button">Ver los otros 4 hallazgos</button>
+      <button id="show-all-btn" class="link-btn" type="button">Ver los 15 hallazgos</button>
     </div>
+
+    <nav id="category-bar" class="pills" aria-label="Filtrar por categoría"></nav>
 
     <section id="product-list" class="list" aria-live="polite"></section>
 
     <section id="channels-section" class="channels" hidden aria-label="Canales de ofertas">
       <div class="channels-head">
-        <span class="channels-title">¿Quieres recibir bajadas reales antes de que se agoten?</span>
+        <span class="channels-title">¿Quieres recibir hallazgos útiles antes de que se agoten?</span>
       </div>
       <div class="channel-row">
         <a id="whatsapp-btn" class="ch-btn ch-wa" href="#" target="_blank" rel="noopener noreferrer sponsored nofollow" hidden>
